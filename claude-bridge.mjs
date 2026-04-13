@@ -3,7 +3,8 @@ import { createInterface } from 'node:readline';
 
 const CLAUDE_PATH = '/opt/homebrew/bin/claude';
 const TIMEOUT_MS = 5 * 60 * 1000;
-const SAFE_TOOLS = ['Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch'];
+// Tools to block in safe mode — everything that can modify the filesystem
+const UNSAFE_TOOLS = ['Edit', 'Write', 'Bash', 'NotebookEdit'];
 
 export function queryClaudeCode(message, options = {}) {
   const { cwd, sessionId, safeMode } = options;
@@ -15,7 +16,10 @@ export function queryClaudeCode(message, options = {}) {
   ];
 
   if (safeMode) {
-    args.push('--allowed-tools', ...SAFE_TOOLS);
+    // Use --disallowed-tools (denylist) instead of --allowed-tools (allowlist)
+    // because --allowed-tools has a known bug with bypassPermissions mode
+    // and doesn't propagate to subagents reliably
+    args.push('--disallowed-tools', ...UNSAFE_TOOLS);
   } else {
     args.push('--dangerously-skip-permissions');
   }
@@ -52,6 +56,9 @@ async function* parseEvents(proc) {
       if (data.type === 'system' && data.subtype === 'init') {
         yield { type: 'init', sessionId: data.session_id };
       } else if (data.type === 'assistant') {
+        // Skip subagent messages — only show main agent output
+        if (data.parent_tool_use_id) continue;
+
         const content = data.message?.content || [];
         const text = content
           .filter((b) => b.type === 'text')
