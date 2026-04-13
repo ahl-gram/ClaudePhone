@@ -1,0 +1,14 @@
+{
+  "name": "claude-phone",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Telegram bridge to Claude Code CLI",
+  "main": "bot.mjs",
+  "scripts": {
+    "start": "node bot.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "node-telegram-bot-api": "^0.67.0"
+  }
+}

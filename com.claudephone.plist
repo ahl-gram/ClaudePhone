@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.claudephone</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Update these paths for your system -->
+        <string>/opt/homebrew/bin/node</string>
+        <string>/path/to/ClaudePhone/bot.mjs</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/path/to/ClaudePhone</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/path/to/home/.claude-phone/logs/out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/path/to/home/.claude-phone/logs/error.log</string>
+</dict>
+</plist>
